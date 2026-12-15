@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>RozgarMitra — Daily Earnings, Work & Identity</title>
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <style>
+    :root {
+      --primary: #0f766e;
+      --primary-dark: #115e59;
+      --primary-light: #ccfbf1;
+      --accent: #f59e0b;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #e2e8f0;
+      --success: #16a34a;
+      --danger: #dc2626;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 84px; }
+    header {
+      background: var(--primary);
+      color: #fff;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.12);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .logo {
+      width: 36px; height: 36px; border-radius: 10px;
+      background: var(--accent); color: #0f172a;
+      font-weight: 800; display: flex; align-items: center; justify-content: center;
+      font-size: 16px;
+    }
+    .brand h1 { font-size: 18px; font-weight: 700; line-height: 1.1; }
+    .brand small { font-size: 11px; opacity: 0.9; display: block; }
+    select.lang-select {
+      background: rgba(255,255,255,0.18);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.4);
+      padding: 6px 10px;
+      border-radius: 20px;
+      font-size: 13px;
+      font-weight: 600;
+      outline: none;
+    }
+    select.lang-select option { color: #0f172a; background: #fff; }
+    .container { max-width: 540px; margin: 0 auto; padding: 14px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+    }
+    .card-title { font-size: 16px; font-weight: 700; margin-bottom: 10px; display: flex; align-items: center; gap: 8px; }
+    .summary-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 12px; }
+    .stat-box { background: #f1f5f9; padding: 10px 8px; border-radius: 10px; text-align: center; }
+    .stat-box.highlight { background: var(--primary-light); border: 1px solid #5eead4; }
+    .stat-label { font-size: 11px; color: var(--muted); font-weight: 600; }
+    .stat-val { font-size: 17px; font-weight: 800; margin-top: 2px; color: var(--text); }
+    .stat-box.highlight .stat-val { color: var(--primary-dark); }
+    label { display: block; font-size: 13px; font-weight: 600; color: var(--muted); margin-bottom: 4px; margin-top: 10px; }
+    input, select, textarea {
+      width: 100%; padding: 11px 12px; border: 1px solid #cbd5e1; border-radius: 10px;
+      font-size: 15px; background: #fff; color: var(--text);
+    }
+    input:focus, select:focus { outline: none; border-color: var(--primary); }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .btn {
+      width: 100%; padding: 13px; border: none; border-radius: 10px;
+      font-size: 15px; font-weight: 700; cursor: pointer; margin-top: 14px;
+      background: var(--primary); color: #fff;
+    }
+    .btn:active { opacity: 0.9; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1.5px solid var(--primary); margin-top: 8px; }
+    .btn-sm { padding: 8px 12px; font-size: 13px; width: auto; margin-top: 0; }
+    .chips { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+    .chip {
+      padding: 6px 11px; border-radius: 20px; font-size: 12px; font-weight: 600;
+      background: #f1f5f9; border: 1px solid var(--border); cursor: pointer;
+    }
+    .chip.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .progress-wrap { background: #e2e8f0; height: 10px; border-radius: 99px; overflow: hidden; margin: 8px 0; }
+    .progress-bar { background: var(--success); height: 100%; width: 0%; transition: width 0.3s; }
+    .log-item {
+      border-bottom: 1px solid var(--border); padding: 10px 0;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .log-item:last-child { border-bottom: none; }
+    .job-card { border-left: 4px solid var(--primary); }
+    .job-pay { font-size: 17px; font-weight: 800; color: var(--success); }
+    .badge { display: inline-block; padding: 3px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; background: var(--primary-light); color: var(--primary-dark); }
+    .ad-slot {
+      border: 1px dashed #94a3b8; background: #f1f5f9; border-radius: 10px;
+      padding: 12px; text-align: center; margin: 14px 0; color: var(--muted); font-size: 12px;
+    }
+    .ad-tag { font-size: 10px; text-transform: uppercase; letter-spacing: 0.5px; color: #64748b; display: block; margin-bottom: 4px; }
+    .tab-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: #fff; border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 0; z-index: 50;
+    }
+    .tab-btn {
+      background: none; border: none; color: var(--muted);
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      font-size: 11px; font-weight: 600; cursor: pointer; padding: 4px;
+    }
+    .tab-btn span.ico { font-size: 20px; }
+    .tab-btn.active { color: var(--primary); }
+    .section { display: none; }
+    .section.active { display: block; }
+    .footer-links { text-align: center; font-size: 12px; color: var(--muted); margin-top: 16px; }
+    .footer-links a { color: var(--primary); text-decoration: none; margin: 0 6px; cursor: pointer; }
+    .modal {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.55);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal.open { display: flex; }
+    .modal-box { background: #fff; border-radius: 14px; padding: 18px; max-width: 440px; width: 100%; max-height: 80vh; overflow-y: auto; }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">
+    <div class="logo">RM</div>
+    <div>
+      <h1 id="t-appName">RozgarMitra</h1>
+      <small id="t-tagline">Work • Earnings • Identity</small>
+    </div>
+  </div>
+  <select id="langSelect" class="lang-select" aria-label="Language">
+    <option value="en">English</option>
+    <option value="hi">हिन्दी</option>
+    <option value="kn">ಕನ್ನಡ</option>
+    <option value="ta">தமிழ்</option>
+    <option value="te">తెలుగు</option>
+    <option value="ml">മലയാളം</option>
+    <option value="mr">मराठी</option>
+    <option value="bn">বাংলা</option>
+    <option value="gu">ગુજરાતી</option>
+    <option value="pa">ਪੰਜਾਬੀ</option>
+    <option value="or">ଓଡ଼ିଆ</option>
+    <option value="ur">اردو</option>
+  </select>
+</header>
+
+<div class="container">
+
+  <!-- TAB 1: EARNINGS & VEHICLE -->
+  <div id="sec-earnings" class="section active">
+    <div class="card">
+      <div class="card-title">💰 <span id="t-todaySummary">Today's Money Summary</span></div>
+      <div class="summary-grid">
+        <div class="stat-box">
+          <div class="stat-label" id="t-totalEarned">Total Earned</div>
+          <div class="stat-val" id="sumGross">₹0</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-label" id="t-repairBox">Repair Savings</div>
+          <div class="stat-val" id="sumMaint">₹0</div>
+        </div>
+        <div class="stat-box highlight">
+          <div class="stat-label" id="t-inHand">Money in Hand</div>
+          <div class="stat-val" id="sumNet">₹0</div>
+        </div>
+      </div>
+
+      <label id="t-chooseVehicle">Choose Your Vehicle / Work Type</label>
+      <select id="vehicleType">
+        <option value="bike">🏍️ Bike / Scooter (Petrol)</option>
+        <option value="ev_bike">⚡ EV Scooter / Bike</option>
+        <option value="auto">🛺 Auto-Rickshaw (CNG / Petrol)</option>
+        <option value="cab">🚕 City Cab / Sedan (Dzire, WagonR)</option>
+        <option value="ev_cab">🔋 EV Cab (Tigor / XPRES-T)</option>
+        <option value="suv">🚙 Outstation SUV (Innova, Ertiga)</option>
+        <option value="tempo">🚐 Tempo Traveller (12–26 Seater)</option>
+        <option value="truck">🚚 Mini Truck (Tata Ace / Bolero)</option>
+        <option value="worker">🛠️ Daily Worker (No Vehicle)</option>
+      </select>
+
+      <div class="row-2">
+        <div>
+          <label id="t-lblGross">Today's Earnings (₹)</label>
+          <input type="number" id="inGross" placeholder="e.g. 1400" inputmode="numeric" />
+        </div>
+        <div>
+          <label id="t-lblKm">Distance Driven (km)</label>
+          <input type="number" id="inKm" placeholder="e.g. 85" inputmode="numeric" />
+        </div>
+      </div>
+
+      <div class="row-2">
+        <div>
+          <label id="t-lblFuel">Petrol / Gas / Charge (₹)</label>
+          <input type="number" id="inFuel" placeholder="e.g. 320" inputmode="numeric" />
+        </div>
+        <div>
+          <label id="t-lblToll">Toll / Parking / Tax (₹)</label>
+          <input type="number" id="inToll" placeholder="e.g. 60" inputmode="numeric" />
+        </div>
+      </div>
+
+      <button class="btn" id="btnSaveShift">✅ <span id="t-saveEntry">Save Today's Account</span></button>
+    </div>
+
+    <div class="card" id="serviceCard">
+      <div class="card-title">🔧 <span id="t-oilChange">Next Oil Change & Repair Box</span></div>
+      <div style="display:flex; justify-content:space-between; font-size:13px; color:var(--muted);">
+        <span><strong id="kmDrivenTotal">0</strong> / <span id="kmServiceLimit">2500</span> km</span>
+        <span><span id="t-savedForRepair">Saved:</span> <strong style="color:var(--success)" id="maintBank">₹0</strong></span>
+      </div>
+      <div class="progress-wrap"><div class="progress-bar" id="serviceBar"></div></div>
+      <button class="btn btn-outline btn-sm" id="btnResetService">🔄 <span id="t-serviceDone">Service Done (Reset km)</span></button>
+    </div>
+
+    <div class="ad-slot">
+      <span class="ad-tag">Advertisement • Sponsored</span>
+      Local Tyre, Engine Oil & Battery Deals Near You
+    </div>
+
+    <div class="card">
+      <div class="card-title">📒 <span id="t-recentLogs">Recent Days</span></div>
+      <div id="logList"></div>
+    </div>
+  </div>
+
+  <!-- TAB 2: FIND WORK -->
+  <div id="sec-work" class="section">
+    <div class="card">
+      <div class="card-title">🔍 <span id="t-findWorkTitle">Work Near You</span></div>
+      <div class="chips" id="jobFilters">
+        <div class="chip active" data-cat="all">All</div>
+        <div class="chip" data-cat="delivery">🏍️ Delivery</div>
+        <div class="chip" data-cat="cab">🚕 Cab / Auto</div>
+        <div class="chip" data-cat="tempo">🚐 Tempo / Truck</div>
+        <div class="chip" data-cat="skill">🛠️ Electrician / Plumber</div>
+      </div>
+    </div>
+
+    <div id="jobList"></div>
+
+    <div class="card">
+      <div class="card-title">➕ <span id="t-postWorkTitle">Post a New Job</span></div>
+      <label id="t-jobRole">Work Title</label>
+      <input type="text" id="newJobTitle" placeholder="e.g. Outstation Cab Driver / Plumber" />
+      <div class="row-2">
+        <div>
+          <label id="t-jobCat">Category</label>
+          <select id="newJobCat">
+            <option value="delivery">Delivery</option>
+            <option value="cab">Cab / Auto</option>
+            <option value="tempo">Tempo / Truck</option>
+            <option value="skill">Electrician / Plumber</option>
+          </select>
+        </div>
+        <div>
+          <label id="t-jobPay">Daily Pay (₹)</label>
+          <input type="text" id="newJobPay" placeholder="e.g. ₹1,200/day" />
+        </div>
+      </div>
+      <label id="t-jobArea">Area & Phone Number</label>
+      <input type="text" id="newJobArea" placeholder="e.g. Mysore / 9876543210" />
+      <button class="btn" id="btnAddJob">📢 <span id="t-postBtn">Post Work Free</span></button>
+    </div>
+  </div>
+
+  <!-- TAB 3: MY CARD -->
+  <div id="sec-card" class="section">
+    <div class="card" style="background:linear-gradient(135deg,#0f766e,#115e59); color:#fff;">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span class="badge" style="background:#fbbf24; color:#0f172a;" id="cardStatusBadge">🟢 Available Today</span>
+        <span style="font-size:12px; opacity:0.85;">RozgarMitra ID</span>
+      </div>
+      <h2 id="dispName" style="margin-top:12px; font-size:22px;">Ramesh Kumar</h2>
+      <p id="dispSkill" style="opacity:0.95; font-size:15px; margin-top:2px;">Cab & Tempo Traveller Driver</p>
+      <p id="dispDetails" style="opacity:0.85; font-size:13px; margin-top:8px;">📍 Mysuru • ₹1,200/day • KA-09-AB-1234</p>
+    </div>
+
+    <div class="card">
+      <div class="card-title">✏️ <span id="t-editCard">Update My Work Card</span></div>
+      <label id="t-yourName">Your Name</label>
+      <input type="text" id="inName" value="Ramesh Kumar" />
+      <label id="t-yourSkill">Your Work / Vehicle</label>
+      <input type="text" id="inSkill" value="Cab & Tempo Traveller Driver" />
+      <div class="row-2">
+        <div>
+          <label id="t-yourCity">City / Area</label>
+          <input type="text" id="inCity" value="Mysuru" />
+        </div>
+        <div>
+          <label id="t-yourRate">Daily Rate (₹)</label>
+          <input type="text" id="inRate" value="₹1,200/day" />
+        </div>
+      </div>
+      <label id="t-yourVehNo">Vehicle Number / Phone</label>
+      <input type="text" id="inVehNo" value="KA-09-AB-1234" />
+      <button class="btn" id="btnToggleAvail">🔄 <span id="t-toggleStatus">Switch Available / Busy</span></button>
+      <button class="btn btn-outline" id="btnShareCard">📲 <span id="t-shareCard">Copy Card for WhatsApp</span></button>
+    </div>
+  </div>
+
+  <!-- TAB 4: TIPS & GUIDES -->
+  <div id="sec-tips" class="section">
+    <div class="card">
+      <div class="card-title">📘 <span id="t-tipsTitle">Easy Tips to Save Money</span></div>
+      <p style="font-size:14px; color:var(--muted); line-height:1.5; margin-bottom:10px;">
+        <strong>1. Keep Repair Money Separate:</strong> Set aside ₹0.75/km for a bike, ₹1.80/km for a cab, and ₹3.50/km for a Tempo Traveller or mini truck. When tyres or engine oil need changing, cash is already ready.
+      </p>
+      <p style="font-size:14px; color:var(--muted); line-height:1.5; margin-bottom:10px;">
+        <strong>2. Check Tyre Air Every Week:</strong> Low tyre pressure burns up to 10% extra petrol, diesel, or CNG on city roads.
+      </p>
+      <p style="font-size:14px; color:var(--muted); line-height:1.5;">
+        <strong>3. Count Tolls & Empty Return Km:</strong> Always deduct FASTag tolls, state permits, and empty return kilometers before accepting long outstation trips.
+      </p>
+    </div>
+
+    <div class="ad-slot">
+      <span class="ad-tag">Advertisement • Sponsored</span>
+      Commercial Vehicle Insurance & Low-Interest Renewal
+    </div>
+
+    <div class="footer-links">
+      <a onclick="openModal('about')">About RozgarMitra</a> •
+      <a onclick="openModal('privacy')">Privacy Policy</a> •
+      <a onclick="openModal('contact')">Contact</a>
+    </div>
+  </div>
+
+</div>
+
+<!-- BOTTOM NAV -->
+<nav class="tab-bar">
+  <button class="tab-btn active" data-tab="sec-earnings">
+    <span class="ico">💰</span>
+    <span id="t-navEarn">Earnings</span>
+  </button>
+  <button class="tab-btn" data-tab="sec-work">
+    <span class="ico">💼</span>
+    <span id="t-navWork">Find Work</span>
+  </button>
+  <button class="tab-btn" data-tab="sec-card">
+    <span class="ico">🪪</span>
+    <span id="t-navCard">My Card</span>
+  </button>
+  <button class="tab-btn" data-tab="sec-tips">
+    <span class="ico">📘</span>
+    <span id="t-navTips">Tips</span>
+  </button>
+</nav>
+
+<!-- INFO MODAL -->
+<div class="modal" id="infoModal" onclick="if(event.target===this)this.classList.remove('open')">
+  <div class="modal-box">
+    <h3 id="modalTitle" style="margin-bottom:8px;">About</h3>
+    <p id="modalBody" style="font-size:14px; color:var(--muted); line-height:1.5;"></p>
+    <button class="btn" onclick="document.getElementById('infoModal').classList.remove('open')">OK</button>
+  </div>
+</div>
+
+<script>
+  const VEHICLES = {
+    bike:    { rate: 0.75, limit: 2500 },
+    ev_bike: { rate: 0.40, limit: 5000 },
+    auto:    { rate: 1.20, limit: 5000 },
+    cab:     { rate: 1.80, limit: 10000 },
+    ev_cab:  { rate: 1.10, limit: 15000 },
+    suv:     { rate: 2.50, limit: 10000 },
+    tempo:   { rate: 3.80, limit: 10000 },
+    truck:   { rate: 3.20, limit: 10000 },
+    worker:  { rate: 0.00, limit: 0 }
+  };
+
+  const I18N = {
+    en: { tagline: "Work • Earnings • Identity", todaySummary: "Today's Money Summary", totalEarned: "Total Earned", repairBox: "Repair Savings", inHand: "Money in Hand", navEarn: "Earnings", navWork: "Find Work", navCard: "My Card", navTips: "Tips", saveEntry: "Save Today's Account" },
+    hi: { tagline: "काम • कमाई • पहचान", todaySummary: "आज की कमाई का हिसाब", totalEarned: "कुल कमाई", repairBox: "मरम्मत बचत", inHand: "हाथ में बचे", navEarn: "कमाई", navWork: "काम खोजें", navCard: "मेरा कार्ड", navTips: "सलाह", saveEntry: "आज का हिसाब जोड़ें" },
+    kn: { tagline: "ಕೆಲಸ • ಗಳಿಕೆ • ಗುರುತು", todaySummary: "ಇಂದಿನ ಹಣದ ಲೆಕ್ಕ", totalEarned: "ಒಟ್ಟು ಗಳಿಕೆ", repairBox: "ರಿಪೇರಿ ಉಳಿತಾಯ", inHand: "ಕೈಯಲ್ಲಿ ಉಳಿದದ್ದು", navEarn: "ಗಳಿಕೆ", navWork: "ಕೆಲಸ ಹುಡುಕಿ", navCard: "ನನ್ನ ಕಾರ್ಡ್", navTips: "ಸಲಹೆ", saveEntry: "ಇಂದಿನ ಲೆಕ್ಕ ಉಳಿಸಿ" },
+    ta: { tagline: "வேலை • வருமானம் • அடையாளம்", todaySummary: "இன்றைய பணக் கணக்கு", totalEarned: "மொத்த வருமானம்", repairBox: "பழுது சேமிப்பு", inHand: "கையில் உள்ள பணம்", navEarn: "வருமானம்", navWork: "வேலை தேடு", navCard: "என் அட்டை", navTips: "குறிப்புகள்", saveEntry: "கணக்கை சேமி" },
+    te: { tagline: "పని • సంపాదన • గుర్తింపు", todaySummary: "నేటి డబ్బు లెక్క", totalEarned: "మొత్తం సంపాదన", repairBox: "రిపేర్ పొదుపు", inHand: "చేతిలో మిగిలినది", navEarn: "సంపాదన", navWork: "పని వెతకండి", navCard: "నా కార్డ్", navTips: "చిట్కాలు", saveEntry: "నేటి లెక్క సేవ్ చేయండి" },
+    ml: { tagline: "ജോലി • വരുമാനം • തിരിച്ചറിയൽ", todaySummary: "ഇന്നത്തെ കണക്ക്", totalEarned: "ആകെ വരുമാനം", repairBox: "റിപ്പയർ സമ്പാദ്യം", inHand: "കയ്യിൽ ബാക്കിയുള്ളത്", navEarn: "വരുമാനം", navWork: "ജോലി തേടുക", navCard: "എന്റെ കാർഡ്", navTips: "ടിപ്പുകൾ", saveEntry: "കണക്ക് സേവ് ചെയ്യുക" },
+    mr: { tagline: "काम • कमाई • ओळख", todaySummary: "आजचा पैशांचा हिशोब", totalEarned: "एकूण कमाई", repairBox: "दुरुस्ती बचत", inHand: "हातात शिल्लक", navEarn: "कमाई", navWork: "काम शोधा", navCard: "माझे कार्ड", navTips: "टिप्स", saveEntry: "आजचा हिशोब जतन करा" },
+    bn: { tagline: "কাজ • আয় • পরিচয়", todaySummary: "আজকের টাকার হিসাব", totalEarned: "মোট আয়", repairBox: "মেরামত সঞ্চয়", inHand: "হাতে জমা", navEarn: "আয়", navWork: "কাজ খুঁজুন", navCard: "আমার কার্ড", navTips: "টিপস", saveEntry: "আজকের হিসাব সেভ করুন" },
+    gu: { tagline: "કામ • કમાણી • ઓળખ", todaySummary: "આજનો હિસાબ", totalEarned: "કુલ કમાણી", repairBox: "રિપેર બચત", inHand: "હાથમાં બચેલા", navEarn: "કમાણી", navWork: "કામ શોધો", navCard: "મારું કાર્ડ", navTips: "ટિપ્સ", saveEntry: "આજનો હિસાબ સાચવો" },
+    pa: { tagline: "ਕੰਮ • ਕਮਾਈ • ਪਛਾਣ", todaySummary: "ਅੱਜ ਦਾ ਹਿਸਾਬ", totalEarned: "ਕੁੱਲ ਕਮਾਈ", repairBox: "ਮੁਰੰਮਤ ਬੱਚਤ", inHand: "ਹੱਥ ਵਿੱਚ ਬਚੇ", navEarn: "ਕਮਾਈ", navWork: "ਕੰਮ ਲੱਭੋ", navCard: "ਮੇਰਾ ਕਾਰਡ", navTips: "ਸਲਾਹ", saveEntry: "ਅੱਜ ਦਾ ਹਿਸਾਬ ਸੇਵ ਕਰੋ" },
+    or: { tagline: "କାମ • ରୋଜଗାର • ପରିଚୟ", todaySummary: "ଆଜିର ହିସାବ", totalEarned: "ମୋଟ ରୋଜଗାର", repairBox: "ମରାମତି ସଞ୍ଚୟ", inHand: "ହାତରେ ବଳକା", navEarn: "ରୋଜଗାର", navWork: "କାମ ଖୋଜନ୍ତୁ", navCard: "ମୋ କାର୍ଡ", navTips: "ଟିପ୍ସ", saveEntry: "ଆଜିର ହିସାବ ସେଭ୍ କରନ୍ତୁ" },
+    ur: { tagline: "کام • کمائی • پہچان", todaySummary: "آج کا حساب", totalEarned: "کل کمائی", repairBox: "مرمت بچت", inHand: "ہاتھ میں بچت", navEarn: "کمائی", navWork: "کام تلاش کریں", navCard: "میرا کارڈ", navTips: "مشورے", saveEntry: "آج کا حساب محفوظ کریں" }
+  };
+
+  let state = JSON.parse(localStorage.getItem('rozgarmitra_v1') || 'null') || {
+    logs: [],
+    serviceKm: 420,
+    maintBank: 650,
+    avail: true,
+    jobs: [
+      { title: "Outstation Innova Driver (2 Days)", cat: "cab", pay: "₹1,500/day + Food", area: "Bengaluru • 9845012345" },
+      { title: "Tempo Traveller Airport Duty", cat: "tempo", pay: "₹2,200/day", area: "Mysuru • 9900112233" },
+      { title: "Quick Grocery Delivery Rider", cat: "delivery", pay: "₹950/day", area: "Hubballi • 9880055443" },
+      { title: "House Wiring & Fan Repair", cat: "skill", pay: "₹800/day", area: "Mangaluru • 9741122334" }
+    ]
+  };
+
+  function saveState() { localStorage.setItem('rozgarmitra_v1', JSON.stringify(state)); }
+
+  function render() {
+    const vType = document.getElementById('vehicleType').value;
+    const vCfg = VEHICLES[vType];
+    let gross = 0, maint = 0, net = 0;
+    state.logs.slice(0, 1).forEach(l => { gross = l.gross; maint = l.maint; net = l.net; });
+    document.getElementById('sumGross').textContent = '₹' + Math.round(gross);
+    document.getElementById('sumMaint').textContent = '₹' + Math.round(maint);
+    document.getElementById('sumNet').textContent = '₹' + Math.round(net);
+
+    const sc = document.getElementById('serviceCard');
+    if (vCfg.limit === 0) {
+      sc.style.display = 'none';
+    } else {
+      sc.style.display = 'block';
+      document.getElementById('kmDrivenTotal').textContent = Math.round(state.serviceKm);
+      document.getElementById('kmServiceLimit').textContent = vCfg.limit;
+      document.getElementById('maintBank').textContent = '₹' + Math.round(state.maintBank);
+      const pct = Math.min(100, (state.serviceKm / vCfg.limit) * 100);
+      document.getElementById('serviceBar').style.width = pct + '%';
+    }
+
+    const logList = document.getElementById('logList');
+    logList.innerHTML = state.logs.length ? state.logs.map(l => `
+      <div class="log-item">
+        <div>
+          <strong>${l.date}</strong> • <span style="font-size:12px;color:var(--muted)">${l.km} km</span>
+          <div style="font-size:12px;color:var(--muted)">Earned ₹${l.gross} − Fuel/Toll ₹${l.fuel + l.toll} − Repair ₹${Math.round(l.maint)}</div>
+        </div>
+        <div style="font-weight:800;color:var(--success)">+₹${Math.round(l.net)}</div>
+      </div>
+    `).join('') : '<p style="font-size:13px;color:var(--muted);">No entries yet. Add today\'s earnings above.</p>';
+
+    renderJobs('all');
+  }
+
+  function renderJobs(filter) {
+    const list = document.getElementById('jobList');
+    const items = filter === 'all' ? state.jobs : state.jobs.filter(j => j.cat === filter);
+    list.innerHTML = items.map(j => `
+      <div class="card job-card">
+        <div style="display:flex;justify-content:space-between;align-items:start;gap:8px;">
+          <div>
+            <span class="badge">${j.cat.toUpperCase()}</span>
+            <h3 style="font-size:16px;margin-top:6px;">${j.title}</h3>
+            <p style="font-size:13px;color:var(--muted);margin-top:4px;">📍 ${j.area}</p>
+          </div>
+          <div class="job-pay">${j.pay}</div>
+        </div>
+      </div>
+    `).join('');
+  }
+
+  document.getElementById('btnSaveShift').onclick = () => {
+    const gross = parseFloat(document.getElementById('inGross').value) || 0;
+    const km = parseFloat(document.getElementById('inKm').value) || 0;
+    const fuel = parseFloat(document.getElementById('inFuel').value) || 0;
+    const toll = parseFloat(document.getElementById('inToll').value) || 0;
+    if (!gross && !km) return;
+
+    const vType = document.getElementById('vehicleType').value;
+    const maint = km * VEHICLES[vType].rate;
+    const net = gross - fuel - toll - maint;
+
+    state.logs.unshift({
+      date: new Date().toLocaleDateString('en-IN', { day: 'numeric', month: 'short' }),
+      gross, km, fuel, toll, maint, net
+    });
+    state.serviceKm += km;
+    state.maintBank += maint;
+    saveState();
+    document.getElementById('inGross').value = '';
+    document.getElementById('inKm').value = '';
+    document.getElementById('inFuel').value = '';
+    document.getElementById('inToll').value = '';
+    render();
+  };
+
+  document.getElementById('btnResetService').onclick = () => {
+    state.serviceKm = 0;
+    saveState();
+    render();
+  };
+
+  document.getElementById('vehicleType').onchange = render;
+
+  document.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.onclick = () => {
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById(btn.dataset.tab).classList.add('active');
+    };
+  });
+
+  document.querySelectorAll('#jobFilters .chip').forEach(ch => {
+    ch.onclick = () => {
+      document.querySelectorAll('#jobFilters .chip').forEach(c => c.classList.remove('active'));
+      ch.classList.add('active');
+      renderJobs(ch.dataset.cat);
+    };
+  });
+
+  document.getElementById('btnAddJob').onclick = () => {
+    const title = document.getElementById('newJobTitle').value.trim();
+    const cat = document.getElementById('newJobCat').value;
+    const pay = document.getElementById('newJobPay').value.trim();
+    const area = document.getElementById('newJobArea').value.trim();
+    if (!title || !pay) return;
+    state.jobs.unshift({ title, cat, pay, area: area || 'Local Area' });
+    saveState();
+    document.getElementById('newJobTitle').value = '';
+    document.getElementById('newJobPay').value = '';
+    document.getElementById('newJobArea').value = '';
+    renderJobs('all');
+  };
+
+  ['inName','inSkill','inCity','inRate','inVehNo'].forEach(id => {
+    document.getElementById(id).oninput = () => {
+      document.getElementById('dispName').textContent = document.getElementById('inName').value;
+      document.getElementById('dispSkill').textContent = document.getElementById('inSkill').value;
+      document.getElementById('dispDetails').textContent =
+        `📍 ${document.getElementById('inCity').value} • ${document.getElementById('inRate').value} • ${document.getElementById('inVehNo').value}`;
+    };
+  });
+
+  document.getElementById('btnToggleAvail').onclick = () => {
+    state.avail = !state.avail;
+    const b = document.getElementById('cardStatusBadge');
+    b.textContent = state.avail ? '🟢 Available Today' : '🔴 Busy Today';
+    b.style.background = state.avail ? '#fbbf24' : '#fee2e2';
+  };
+
+  document.getElementById('btnShareCard').onclick = () => {
+    const text = `${document.getElementById('dispName').textContent} — ${document.getElementById('dispSkill').textContent} (${document.getElementById('dispDetails').textContent}) via RozgarMitra`;
+    navigator.clipboard?.writeText(text);
+    alert('Card copied! Paste on WhatsApp:\n\n' + text);
+  };
+
+  document.getElementById('langSelect').onchange = (e) => {
+    const lang = e.target.value;
+    document.body.dir = lang === 'ur' ? 'rtl' : 'ltr';
+    const d = I18N[lang] || I18N.en;
+    Object.keys(d).forEach(k => {
+      const el = document.getElementById('t-' + k);
+      if (el) el.textContent = d[k];
+    });
+  };
+
+  function openModal(type) {
+    const t = document.getElementById('modalTitle');
+    const b = document.getElementById('modalBody');
+    if (type === 'about') {
+      t.textContent = 'About RozgarMitra';
+      b.textContent = 'RozgarMitra is a 100% free daily earnings, fuel, vehicle maintenance, and local work companion built for Indian drivers, delivery riders, and skilled workers.';
+    } else if (type === 'privacy') {
+      t.textContent = 'Privacy Policy';
+      b.textContent = 'Your daily earnings, vehicle logs, and card details stay saved locally on your own phone browser. RozgarMitra is free to use and supported by standard advertisements.';
+    } else {
+      t.textContent = 'Contact';
+      b.textContent = 'For local business ads, feedback, or support, reach out through our official GitHub repository page.';
+    }
+    document.getElementById('infoModal').classList.add('open');
+  }
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    });
+  }
+
+  render();
+</script>
+</body>
+</html>
