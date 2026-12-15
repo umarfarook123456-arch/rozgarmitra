@@ -1,0 +1,19 @@
+{
+  "name": "RozgarMitra - Kaam, Kamai & Pehchan",
+  "short_name": "RozgarMitra",
+  "description": "Free daily earnings, fuel, repair savings, and local work companion in 12 Indian languages.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f8fafc",
+  "theme_color": "#0f766e",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='112' fill='%230f766e'/%3E%3Ctext x='256' y='315' font-family='sans-serif' font-size='210' font-weight='bold' fill='%23fbbf24' text-anchor='middle'%3ERM%3C/text%3E%3C/svg%3E",
+      "sizes": "512x512",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
